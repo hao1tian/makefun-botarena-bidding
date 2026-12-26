@@ -49,7 +49,9 @@ const outputFile = process.argv[3];
 if (inputFile && outputFile) {
   solve(inputFile, outputFile);
 } else {
-  const entries = readdirSync(inputDir);
+  // The grader runs the entry once per case with the case's <id>.in in the
+  // input directory and no argv, so scan the directory for the single input.
+  const entries = readdirSync(inputDir).filter((name) => name.endsWith('.in'));
   const first = entries[0];
-  solve(join(inputDir, first), join(outputDir, first));
+  solve(join(inputDir, first), join(outputDir, first.replace(/\.in$/, '.out')));
 }
